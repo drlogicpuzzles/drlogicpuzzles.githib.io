@@ -36,6 +36,8 @@
   .name { display: block; font-size: clamp(1.25rem, 4.5vw, 1.9rem); font-weight: 700; }
   .level { display: inline-block; margin-top: .6rem; padding: .2rem .8rem; color: #17223b; }
   .level { border: 1px solid #17223b; background: #fff; }
+  .star-filled { color: #e5a800; }
+  .star-empty { color: #aaa; }
 
   dialog {
     width: min(92vw, 600px); padding: 1rem; border: 0;
@@ -127,8 +129,13 @@
     name.className = "name";
     name.textContent = p.name;
     const level = document.createElement("span");
-    level.className = "level " + p.difficulty;
-    level.textContent = p.difficulty;
+    level.className = "level";
+    for (const star of p.difficulty) {
+      const starSpan = document.createElement("span");
+      starSpan.textContent = star;
+      starSpan.className = star === "★" ? "star-filled" : "star-empty";
+      level.append(starSpan);
+    }
     info.append(name, level);
 
     card.append(img, info);
