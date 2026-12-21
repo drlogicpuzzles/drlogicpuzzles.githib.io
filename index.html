@@ -34,8 +34,9 @@
     object-fit: contain; background: #fff;
   }
   .name { display: block; font-size: clamp(1.25rem, 4.5vw, 1.9rem); font-weight: 700; }
-  .level { display: inline-block; margin-top: .6rem; padding: .2rem .8rem; color: #17223b; }
-  .level { border: 1px solid #17223b; background: #fff; }
+  .title-row { display: flex; align-items: baseline; gap: 1rem; }
+  .title-row .name { display: inline; }
+  .level { display: inline-block; white-space: nowrap; }
   .star-filled { color: #e5a800; }
   .star-empty { color: #aaa; }
 
@@ -128,6 +129,8 @@
     const name = document.createElement("span");
     name.className = "name";
     name.textContent = p.name;
+    const titleRow = document.createElement("span");
+    titleRow.className = "title-row";
     const level = document.createElement("span");
     level.className = "level";
     for (const star of p.difficulty) {
@@ -137,7 +140,8 @@
       starSpan.style.color = p.starColor || "#CC3333";
       level.append(starSpan);
     }
-    info.append(name, level);
+    titleRow.append(name, level);
+    info.append(titleRow);
 
     card.append(img, info);
     list.append(card);
