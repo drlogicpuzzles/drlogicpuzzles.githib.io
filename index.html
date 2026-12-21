@@ -67,7 +67,7 @@
   // ADD YOUR PUZZLES HERE. Put the images in a folder called "images".
   // Difficulty must be: Easy, Medium, Hard or Expert.
   const puzzles = [
-    { name: "D_4 Snowflakes", difficulty: "★★☆☆☆", image: "Published images/D4Snowflakes.png", link: "D4Snowflakes.html" },
+    { name: "D_4 Snowflakes", difficulty: "★★☆☆☆", starColor: "#CC3333", image: "Published images/D4Snowflakes.png", link: "D4Snowflakes.html" },
     { name: "Surface TENsion", difficulty: "★★☆☆☆", image: "Published images/SurfaceTENsion.png", link: "puzzles/SurfaceTENsion.html" },
     { name: "Space Dementia", difficulty: "★★★☆☆", image: "Published images/SpaceDementia.png", link: "puzzles/SpaceDementia.html" },
     { name: "Gravitational Wavefunction Collapse", difficulty: "★★★★", image: "Published images/GravitationalWavefunctionCollapse.png", link: "puzzles/GravitationalWavefunctionCollapse.html" },
@@ -134,6 +134,7 @@
       const starSpan = document.createElement("span");
       starSpan.textContent = star;
       starSpan.className = star === "★" ? "star-filled" : "star-empty";
+      if (p.starColor) starSpan.style.color = p.starColor;
       level.append(starSpan);
     }
     info.append(name, level);
