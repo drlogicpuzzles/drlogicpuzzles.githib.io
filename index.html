@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Sudoku Puzzles</title>
+<style>
+  :root {
+    --bg: #f4f4f4; --card: #ffffff; --ink: #111111;
+    --muted: #888888; --accent: #dddddd; color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #181818; --card: #242424; --ink: #eeeeee; --muted: #777777; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 3rem 1rem; background: var(--bg); color: var(--ink);
+    font-family: Arial, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: clamp(2rem, 7vw, 3.25rem); margin: 0 0 2rem; }
+  #list { display: grid; gap: 1.25rem; }
+
+  .island {
+    display: flex; align-items: center; gap: clamp(1rem, 4vw, 2rem);
+    width: 100%; padding: 1rem; text-align: left; cursor: pointer;
+    font: inherit; color: inherit; background: var(--card);
+    border: 1px solid var(--muted);
+  }
+  .island:hover { border-color: var(--ink); }
+  .island:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
+  .island img {
+    width: clamp(100px, 28vw, 180px); aspect-ratio: 1; flex-shrink: 0;
+    object-fit: contain; background: #fff;
+  }
+  .name { display: block; font-size: clamp(1.25rem, 4.5vw, 1.9rem); font-weight: 700; }
+  .level { display: inline-block; margin-top: .6rem; padding: .2rem .8rem; color: #17223b; }
+  .level { border: 1px solid #17223b; background: #fff; }
+
+  dialog {
+    width: min(92vw, 600px); padding: 1rem; border: 0;
+    background: var(--card); color: var(--ink); text-align: center;
+  }
+  dialog::backdrop { background: rgb(10 15 30 / .75); }
+  dialog img { width: 100%; max-height: 65vh; object-fit: contain; background: #fff; }
+  dialog button {
+    font: inherit; font-weight: 700; padding: .6rem 1.5rem; cursor: pointer;
+    background: var(--accent); color: #17223b; border: 0;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>My Sudoku Puzzles</h1>
+  <div id="list"></div>
+</main>
+
+<dialog id="viewer">
+  <h2></h2>
+  <img alt="">
+  <p><button type="button" onclick="viewer.close()">Close puzzle</button></p>
+</dialog>
+
+<script>
+  // ADD YOUR PUZZLES HERE. Put the images in a folder called "images".
+  // Difficulty must be: Easy, Medium, Hard or Expert.
+  const puzzles = [
+    { name: "Puzzle 1", difficulty: "Easy", image: "images/puzzle1.png" },
+    { name: "Puzzle 2", difficulty: "Easy", image: "images/puzzle2.png" },
+    { name: "Puzzle 3", difficulty: "Easy", image: "images/puzzle3.png" },
+    { name: "Puzzle 4", difficulty: "Medium", image: "images/puzzle4.png" },
+    { name: "Puzzle 5", difficulty: "Medium", image: "images/puzzle5.png" },
+    { name: "Puzzle 6", difficulty: "Medium", image: "images/puzzle6.png" },
+    { name: "Puzzle 7", difficulty: "Medium", image: "images/puzzle7.png" },
+    { name: "Puzzle 8", difficulty: "Hard", image: "images/puzzle8.png" },
+    { name: "Puzzle 9", difficulty: "Hard", image: "images/puzzle9.png" },
+    { name: "Puzzle 10", difficulty: "Hard", image: "images/puzzle10.png" },
+  ];
+
+  const viewer = document.getElementById("viewer");
+  const list = document.getElementById("list");
+
+  puzzles.forEach(p => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "island";
+
+    const img = document.createElement("img");
+    img.src = p.image;
+    img.alt = p.name + " puzzle";
+
+    const info = document.createElement("span");
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = p.name;
+    const level = document.createElement("span");
+    level.className = "level " + p.difficulty;
+    level.textContent = p.difficulty;
+    info.append(name, level);
+
+    card.append(img, info);
+    card.onclick = () => {
+      viewer.querySelector("h2").textContent = p.name;
+      viewer.querySelector("img").src = p.image;
+      viewer.querySelector("img").alt = img.alt;
+      viewer.showModal();
+    };
+    list.append(card);
+  });
+</script>
+</body>
+</html>
