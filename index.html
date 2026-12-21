@@ -68,15 +68,15 @@
   // Difficulty must be: Easy, Medium, Hard or Expert.
   const puzzles = [
     { name: "D_4 Snowflakes", difficulty: "★★☆☆☆", starColor: "#CC3333", image: "Published images/D4Snowflakes.png", link: "D4Snowflakes.html" },
-    { name: "Surface TENsion", difficulty: "★★☆☆☆", image: "Published images/SurfaceTENsion.png", link: "puzzles/SurfaceTENsion.html" },
-    { name: "Space Dementia", difficulty: "★★★☆☆", image: "Published images/SpaceDementia.png", link: "puzzles/SpaceDementia.html" },
-    { name: "Gravitational Wavefunction Collapse", difficulty: "★★★★", image: "Published images/GravitationalWavefunctionCollapse.png", link: "puzzles/GravitationalWavefunctionCollapse.html" },
+    { name: "Surface TENsion", difficulty: "★★☆☆☆", starColor: "#418AAF", image: "Published images/SurfaceTENsion.png", link: "puzzles/SurfaceTENsion.html" },
+    { name: "Space Dementia", difficulty: "★★★☆☆", starColor: "#418AAF", image: "Published images/SpaceDementia.png", link: "puzzles/SpaceDementia.html" },
+    { name: "Gravitational Wavefunction Collapse", difficulty: "★★★★", starColor: "#418AAF", image: "Published images/GravitationalWavefunctionCollapse.png", link: "puzzles/GravitationalWavefunctionCollapse.html" },
     { name: "Wing Hopping", difficulty: "★★★☆☆", image: "Published images/WingHopping.png", link: "puzzles/WingHopping.html" },
     { name: "Line Dancing", difficulty: "★★★★☆", image: "Published images/LineDancing.png", link: "puzzles/LineDancing.html" },
-    { name: "Spaghettification", difficulty: "★★★★☆", image: "Published images/Spaghettification.png", link: "puzzles/Spaghettification.html" },
-    { name: "Questionable Sums", difficulty: "★★☆☆☆", image: "Published images/QuestionableSums.png", link: "puzzles/QuestionableSums.html" },
-    { name: "Linearum Summatio", difficulty: "★★★☆☆", image: "Published images/LinearumSummatio.png", link: "puzzles/LinearumSummatio.html" },
-    { name: "Flutter-By", difficulty: "★★☆☆☆", image: "Published images/FlutterBy.png", link: "puzzles/FlutterBy.html" },
+    { name: "Spaghettification", difficulty: "★★★★☆", starColor: "#418AAF", image: "Published images/Spaghettification.png", link: "puzzles/Spaghettification.html" },
+    { name: "Questionable Sums", difficulty: "★★☆☆☆", starColor: "#418AAF", image: "Published images/QuestionableSums.png", link: "puzzles/QuestionableSums.html" },
+    { name: "Linearum Summatio", difficulty: "★★★☆☆", starColor: "#418AAF", image: "Published images/LinearumSummatio.png", link: "puzzles/LinearumSummatio.html" },
+    { name: "Flutter-By", difficulty: "★★☆☆☆", starColor: "#418AAF", image: "Published images/FlutterBy.png", link: "puzzles/FlutterBy.html" },
     { name: "Divisores Dubitationis", difficulty: "★★★★☆", image: "Published images/DivisoresDubitationis.png", link: "puzzles/DivisoresDubitationis.html" },
     { name: "A Complex Puzzle", difficulty: "★★☆☆☆", image: "Published images/AComplexPuzzle.png", link: "puzzles/AComplexPuzzle.html" },
     { name: "Hot Diamonds", difficulty: "★★☆☆☆", image: "Published images/HotDiamonds.png", link: "puzzles/HotDiamonds.html" },
@@ -89,7 +89,7 @@
     { name: "4 Lines", difficulty: "★★★☆☆", image: "Published images/4Lines.png", link: "puzzles/4Lines.html" },
     { name: "Ring A Ring O Roses", difficulty: "★★★☆☆", image: "Published images/RingARingORoses.png", link: "puzzles/RingARingORoses.html" },
     { name: "General MOD", difficulty: "★★★★★", image: "Published images/GeneralMOD.png", link: "puzzles/GeneralMOD.html" },
-    { name: "Zarrows", difficulty: "★★☆☆☆", image: "Published images/Zarrows.png", link: "puzzles/Zarrows.html" },
+    { name: "Zarrows", difficulty: "★★☆☆☆", starColor: "#418AAF", image: "Published images/Zarrows.png", link: "puzzles/Zarrows.html" },
     { name: "5 Squared Thermometers", difficulty: "★★★☆☆", image: "Published images/5SquaredThermometers.png", link: "puzzles/5SquaredThermometers.html" },
     { name: "Fool of a Clue", difficulty: "★★☆☆☆", image: "Published images/FoolOfAClue.png", link: "puzzles/FoolOfAClue.html" },
     { name: "Caged Diamond", difficulty: "★★★☆☆", image: "Published images/CagedDiamond.png", link: "puzzles/CagedDiamond.html" },
@@ -134,7 +134,7 @@
       const starSpan = document.createElement("span");
       starSpan.textContent = star;
       starSpan.className = star === "★" ? "star-filled" : "star-empty";
-      if (p.starColor) starSpan.style.color = p.starColor;
+      starSpan.style.color = p.starColor || "#CC3333";
       level.append(starSpan);
     }
     info.append(name, level);
