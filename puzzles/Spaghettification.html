@@ -20,15 +20,43 @@
   <p><a href="../index.html">Back to all puzzles</a></p>
   <h1>Spaghettification</h1>
   <p>
-    <a class="button" href="https://logic-masters.de/">View on LMD</a>
-    <a class="button" href="https://sudokupad.app/YOUR-PUZZLE-ID">Play on SudokuPad</a>
+    <a class="button" href="https://logic-masters.de/Raetselportal/Raetsel/zeigen.php?id=000VG2">View on LMD</a>
+    <a class="button" href="https://sudokupad.app/q9nq1q15wt">Play on SudokuPad</a>
   </p>
   <img src="../Published images/Spaghettification.png" alt="Spaghettification grid">
 
   <h2>Rules</h2>
   <ul>
-    <li>Normal sudoku rules apply.</li>
-    <li>Write the next rule here.</li>
+<li>Deconstruction: Place nine non-overlapping 3×3 boxes in the grid. Fill every cell in a box with a digit from 1 to 9 so that no digit repeats within any box, row or column. Digits in boxes are called sudoku digits.</li><p>
+
+<li>Fillomino: Every cell outside the boxes is filled according to Fillomino rules. Divide these cells into orthogonally connected regions, called polyominoes, and fill each cell with a digit (1-9) equal to the size of its region. No two regions of the same size may share an edge. Digits outside the boxes are called Fillomino digits.</li><p>
+
+<li>Black holes: Place five black holes in the grid. Each black hole is a 3×3 square whose centre cell is the singularity and whose eight surrounding cells form the accretion disk. Black holes may not overlap or touch orthogonally, and no two singularities may share a row or column.</li><p>
+
+<li>Each singularity must be strictly greater than every sudoku digit and greater than or equal to every fillomino digit in its accretion disk.</li><p>
+
+<li>Accretion disk lines: Each accretion disk carries exactly one of the following line types, and each type is used by exactly one disk: Region Sum, Renban, German Whispers, Parity, Thermometer. Only sudoku digits on a disk are subject to its line rule. Fillomino digits are ignored. The Region Sum line must pass through more than one box.</li><p>
+
+<li>Black clues: A black clue outside the grid gives two values for its row or column, in either order: the sum of the fillomino digits on accretion disks along the arrow, and the sum of the sudoku digits on accretion disks along the arrow.</li><p>
+
+<li>White dwarfs: A white dot between two cells means their digits are consecutive.</li><p>
+
+<li>Red dwarfs: A red dot between two cells means their digits are in a 1:2 ratio.</li><p>
+
+<li>Moons: A digit in a grey circle is a sudoku digit. It must be low (1-4) if the cell is not on an accretion disk, and high (5-9) if it is. No moon may be on a singularity, and no fillomino digit may be on a moon.</li><p>
+
+<li>Arrows: The digits along an arrow must sum to the digit in the attached circle.</li><p>
+
+<li>Red clues: A red clue outside the grid gives the number of distinct fillomino digits in its row or column along the arrow.</li><p>
+
+<u>Standard constraint rules:</u>
+
+<li>Region Sum: 3×3 box borders divide the line into segments, and every segment has the same digit sum.</li><p>
+<li>Renban: the digits on the line form a set of consecutive digits, in any order, with no repeats.</li><p>
+<li>German Whispers: any two adjacent digits on the line differ by at least 5.</li><p>
+<li>Parity: any two adjacent digits on the line have different parity.</li><p>
+<li>Thermometer: digits strictly increase from the bulb along the line. Bulb placement is to be determined by the solver.</li><p>
+
   </ul>
 
   <h2>Featured videos</h2>
